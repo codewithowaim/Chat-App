@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chatroom</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./css/chatroom.css" />
+  </head>
+
+  <body>
+    <div class="chat-container">
+      <!-- Header -->
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <div>
+            <div class="friend-name" id="friend-name-header"></div>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <a href="./home.html" target="_self"
+            ><i class="fa-solid fa-home"></i
+          ></a>
+          <label
+            for="themeToggle"
+            class="themeToggle st-sunMoonThemeToggleBtn"
+            type="checkbox"
+          >
+            <input
+              onclick="toggleTheme()"
+              type="checkbox"
+              id="themeToggle"
+              class="themeToggleInput"
+            />
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              stroke="none"
+            >
+              <mask id="moon-mask">
+                <rect x="0" y="0" width="20" height="20" fill="white"></rect>
+                <circle cx="11" cy="3" r="8" fill="black"></circle>
+              </mask>
+              <circle
+                class="sunMoon"
+                cx="10"
+                cy="10"
+                r="8"
+                mask="url(#moon-mask)"
+              ></circle>
+              <g>
+                <circle class="sunRay sunRay1" cx="18" cy="10" r="1.5"></circle>
+                <circle
+                  class="sunRay sunRay2"
+                  cx="14"
+                  cy="16.928"
+                  r="1.5"
+                ></circle>
+                <circle
+                  class="sunRay sunRay3"
+                  cx="6"
+                  cy="16.928"
+                  r="1.5"
+                ></circle>
+                <circle class="sunRay sunRay4" cx="2" cy="10" r="1.5"></circle>
+                <circle
+                  class="sunRay sunRay5"
+                  cx="6"
+                  cy="3.1718"
+                  r="1.5"
+                ></circle>
+                <circle
+                  class="sunRay sunRay6"
+                  cx="14"
+                  cy="3.1718"
+                  r="1.5"
+                ></circle>
+              </g>
+            </svg>
+          </label>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div id="messages"></div>
+
+      <!-- Input -->
+      <form class="chat-input-bar" onsubmit="onMessage(); return false;">
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="Type your message..."
+          autocomplete="off"
+        />
+        <button type="submit" class="send-btn">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+
+    <script type="module" src="./javaScript/chatroom.js"></script>
+  </body>
+</html>
